@@ -170,6 +170,30 @@ footer a:hover { color: var(--t1); }
   header .btn { display: none; }
   .acoes .btn { width: 100%; }
 }
+
+/* Café em destaque */
+:root { --coin: #e3b341; --coin-texto: #f2cc60; --coin-suave: rgba(227,179,65,0.12); --on-coin: #1b1608; }
+.btn.cafe-btn { height: 36px; padding: 0 14px; background: var(--coin-suave); color: var(--coin-texto); box-shadow: inset 0 0 0 1px rgba(227,179,65,0.35); }
+.btn.cafe-btn:hover { background: rgba(227,179,65,0.2); }
+.cafe { position: relative; overflow: hidden; max-width: 720px; padding: 28px; gap: 20px; background:
+  radial-gradient(ellipse 70% 90% at 100% 0%, rgba(227,179,65,0.10), transparent 60%), var(--s1);
+  box-shadow: inset 0 0 0 1px rgba(227,179,65,0.28), 0 24px 60px rgba(0,0,0,0.35); }
+.cafe-topo { display: flex; align-items: center; gap: 16px; }
+.xicara { position: relative; width: 56px; height: 56px; border-radius: 14px; background: rgba(227,179,65,0.18); color: var(--coin); display: grid; place-items: center; flex: none; }
+.xicara svg { width: 28px; height: 28px; }
+.vapor { position: absolute; top: 6px; left: 50%; width: 18px; height: 12px; margin-left: -9px; display: flex; justify-content: space-between; }
+.vapor i { width: 2px; height: 10px; border-radius: 2px; background: var(--coin-texto); opacity: 0; }
+.cafe.visivel .vapor i { animation: vapor 2.2s ease-out 3; }
+.cafe.visivel .vapor i:nth-child(2) { animation-delay: 0.35s; }
+.cafe.visivel .vapor i:nth-child(3) { animation-delay: 0.7s; }
+@keyframes vapor { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 0.7; } 100% { transform: translateY(-8px); opacity: 0; } }
+.cafe-topo b { display: block; font-size: 20px; font-weight: 600; }
+.cafe-topo span { color: var(--t2); font-size: 15px; }
+.forma b svg { color: var(--coin-texto); }
+.forma.gema b svg { color: #ff8cc0; }
+.btn.copiar { height: 40px; background: var(--coin); color: var(--on-coin); font-weight: 600; }
+.btn.copiar:hover { background: var(--coin-texto); }
+@media (prefers-reduced-motion: reduce) { .cafe.visivel .vapor i { animation: none; } }
 </style>
 </head>
 <body>
@@ -186,6 +210,7 @@ footer a:hover { color: var(--t1); }
   <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
   <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/></symbol>
   <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></symbol>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.6-1.2M12 6.5v1.5M12 16v1.5"/></symbol>
   <symbol id="i-gema" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/></symbol>
   <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
@@ -195,6 +220,7 @@ footer a:hover { color: var(--t1); }
   <div class="miolo">
     <a class="marca" href="#">PokePocket <span>Lite</span></a>
     <nav><a href="#recursos">Recursos</a><a href="#google">Login</a><a href="#celular">Celular</a><a href="#instalar">Instalar</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="btn cafe-btn" href="#cafe"><svg><use href="#i-cafe"/></svg>Café</a>
     <a class="btn pri" href="https://github.com/iampiscis/pokepocket-lite/releases/latest/download/PokePocket-Lite-Setup.exe"><svg><use href="#i-baixar"/></svg>Baixar</a>
   </div>
 </header>
@@ -343,11 +369,15 @@ footer a:hover { color: var(--t1); }
     <div class="miolo">
       <div class="titulo surge"><small>Apoie</small><h2>Me pague um café</h2><p>O PokePocket Lite é grátis. Sua ajuda mantém ele atualizado</p></div>
       <div class="cafe surge">
+        <div class="cafe-topo">
+          <span class="xicara"><span class="vapor"><i></i><i></i><i></i></span><svg><use href="#i-cafe"/></svg></span>
+          <div><b>Um café já ajuda</b><span>Qualquer valor ajuda a manter o Lite grátis e com correções em dia</span></div>
+        </div>
         <div class="formas">
           <div class="forma"><b><svg><use href="#i-coin"/></svg>Coins</b><span>Mande no jogo para <b style="display:inline;color:var(--t1)">Piscis</b></span></div>
-          <div class="forma"><b><svg><use href="#i-gema"/></svg>Gemas</b><span>USDT na rede Solana (SPL)</span></div>
+          <div class="forma gema"><b><svg><use href="#i-gema"/></svg>Gemas</b><span>USDT na rede Solana (SPL)</span></div>
         </div>
-        <div class="carteira"><code id="carteira">J3NgpD4WkWBsxgEUgibU59AoBHVUJse9YuLu6wJ78wMx</code><button class="btn sec" id="copiar" type="button" style="height:36px"><svg><use href="#i-copiar"/></svg><span>Copiar</span></button></div>
+        <div class="carteira"><code id="carteira">J3NgpD4WkWBsxgEUgibU59AoBHVUJse9YuLu6wJ78wMx</code><button class="btn copiar" id="copiar" type="button"><svg><use href="#i-copiar"/></svg><span>Copiar endereço</span></button></div>
         <div class="aviso">Só USDT na rede Solana. Outra moeda ou rede pode ser perdida</div>
       </div>
     </div>
@@ -383,7 +413,7 @@ document.getElementById('copiar').addEventListener('click', async (e) => {
   } catch {
     rot.textContent = 'Selecione e copie'
   }
-  setTimeout(() => { rot.textContent = 'Copiar' }, 2000)
+  setTimeout(() => { rot.textContent = 'Copiar endereço' }, 2000)
 })
 </script>
 </body>
