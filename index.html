@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokePocket Lite</title>
+<meta name="description" content="Até 4 contas do Pokéidle numa tela só, com lives da Twitch e da Kick e os ganhos de cada conta. Grátis para Windows.">
+<meta property="og:title" content="PokePocket Lite">
+<meta property="og:description" content="Até 4 contas do Pokéidle numa tela só. Grátis para Windows.">
+<meta property="og:image" content="https://iampiscis.github.io/pokepocket-lite/imagens/capa.png">
+<meta property="og:url" content="https://iampiscis.github.io/pokepocket-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/icone.png">
+<style>
+:root {
+  --bg: #14161a; --s1: #1c1f25; --s2: #262a32; --s3: #2f343d;
+  --t1: #e6e8eb; --t2: #a9b0ba; --t3: #8d949f;
+  --b1: rgba(255,255,255,0.08); --pri: #e8334a; --ok: #3fb950;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--t1); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.miolo { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { position: sticky; top: 0; z-index: 5; background: rgba(20,22,26,0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--b1); }
+header .miolo { height: 64px; display: flex; align-items: center; gap: 24px; }
+.marca { display: flex; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 600; margin-right: auto; }
+.marca span { font-weight: 400; color: var(--t3); }
+nav { display: flex; gap: 24px; color: var(--t2); font-size: 14px; }
+nav a:hover { color: var(--t1); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color 120ms ease; }
+.btn.pri { background: var(--pri); color: #fff; }
+.btn.pri:hover { background: #d7263d; }
+.btn.sec { background: var(--s2); border: 1px solid var(--b1); }
+.btn.sec:hover { background: var(--s3); }
+.btn.grande { height: 52px; padding: 0 24px; font-size: 17px; border-radius: 12px; }
+.heroi { padding: 80px 0 48px; text-align: center; }
+.heroi h1 { font-size: 52px; line-height: 1.1; font-weight: 600; letter-spacing: -0.5px; }
+.heroi h1 span { color: var(--t3); font-weight: 400; }
+.heroi p { margin: 16px auto 32px; max-width: 560px; font-size: 20px; color: var(--t2); }
+.acoes { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.meta { margin-top: 16px; font-size: 13px; color: var(--t3); }
+.janela { margin: 48px auto 0; max-width: 1040px; border-radius: 14px; overflow: hidden; border: 1px solid var(--b1); background: var(--s1); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.janela .barra { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--b1); }
+.janela .barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--s3); }
+.janela img { display: block; width: 100%; height: auto; }
+img { max-width: 100%; }
+.recursos > *, .dupla > *, .celular > *, .instalar > *, .formas > *, .passo > div { min-width: 0; }
+section { padding: 64px 0; }
+h2 { font-size: 32px; font-weight: 600; text-align: center; }
+.sub { text-align: center; color: var(--t2); margin-top: 8px; }
+.recursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.card { background: var(--s1); border: 1px solid var(--b1); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.card .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--s2); display: grid; place-items: center; margin-bottom: 4px; }
+.card b { font-size: 17px; font-weight: 600; }
+.card p { color: var(--t2); font-size: 15px; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; align-items: start; }
+.dupla .janela { margin: 0; }
+.celular { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; margin-top: 40px; }
+.celular img { width: 100%; height: 600px; object-fit: cover; object-position: top; border-radius: 28px; border: 1px solid var(--b1); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.passos { display: flex; flex-direction: column; gap: 12px; }
+.passo { display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: start; background: var(--s1); border: 1px solid var(--b1); border-radius: 12px; padding: 16px 20px; }
+.passo .n { width: 32px; height: 32px; border-radius: 50%; background: var(--s3); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.passo b { display: block; font-weight: 600; }
+.passo span { color: var(--t2); font-size: 15px; }
+.instalar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.cafe { max-width: 640px; margin: 40px auto 0; background: var(--s1); border: 1px solid var(--b1); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.formas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.forma { background: var(--s2); border-radius: 10px; padding: 14px 16px; }
+.forma b { display: flex; align-items: center; gap: 8px; }
+.forma span { color: var(--t2); font-size: 15px; }
+.carteira { display: flex; align-items: center; gap: 8px; background: #111317; border: 1px solid var(--b1); border-radius: 10px; padding: 6px 6px 6px 14px; }
+.carteira code { flex: 1; font: 13px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.aviso { font-size: 13px; color: #f3a75a; }
+footer { border-top: 1px solid var(--b1); padding: 32px 0 48px; color: var(--t3); font-size: 14px; }
+footer .miolo { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  nav { display: none; }
+  .heroi { padding-top: 48px; }
+  .heroi h1 { font-size: 36px; }
+  .heroi p { font-size: 17px; }
+  .recursos { grid-template-columns: 1fr 1fr; }
+  .dupla, .celular, .instalar, .formas { grid-template-columns: 1fr; }
+  .celular img { max-width: 280px; height: 520px; margin: 0 auto; display: block; }
+}
+@media (max-width: 520px) {
+  .recursos { grid-template-columns: 1fr; }
+  header .btn { display: none; }
+}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-ganhos" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.6-1.2M12 6.5v1.5M12 16v1.5"/></symbol>
+  <symbol id="i-gema" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+</svg>
+
+<header>
+  <div class="miolo">
+    <a class="marca" href="#">PokePocket <span>Lite</span></a>
+    <nav><a href="#recursos">Recursos</a><a href="#celular">Celular</a><a href="#instalar">Instalar</a><a href="#cafe">Café</a></nav>
+    <a class="btn pri" href="https://github.com/iampiscis/pokepocket-lite/releases/latest/download/PokePocket-Lite-Setup.exe"><svg><use href="#i-baixar"/></svg>Baixar</a>
+  </div>
+</header>
+
+<main>
+  <div class="miolo heroi">
+    <h1>PokePocket <span>Lite</span></h1>
+    <p>Até 4 contas do Pokéidle numa tela só, com as lives da Twitch e da Kick rendendo bônus</p>
+    <div class="acoes">
+      <a class="btn pri grande" href="https://github.com/iampiscis/pokepocket-lite/releases/latest/download/PokePocket-Lite-Setup.exe"><svg><use href="#i-baixar"/></svg>Baixar para Windows</a>
+    </div>
+    <div class="meta">Grátis · sem cadastro · Windows 10 e 11 · versão 1.0.0</div>
+    <div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="imagens/lives.jpg" alt="Tela de Lives do PokePocket Lite" width="1600" height="1000"></div>
+  </div>
+
+  <section id="recursos">
+    <div class="miolo">
+      <h2>O essencial, leve</h2>
+      <p class="sub">Só o que você usa todo dia, gastando pouco do computador</p>
+      <div class="recursos">
+        <div class="card"><span class="ic"><svg><use href="#i-grade"/></svg></span><b>Telas</b><p>Suas contas lado a lado: uma, grade 2×2 ou 1 + 3</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-live"/></svg></span><b>Lives</b><p>2 da Twitch e 2 da Kick por conta, com resgate automático dos bônus</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-ganhos"/></svg></span><b>Ganhos</b><p>XP, coins, capturas e shinies por hora de cada conta</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-celular"/></svg></span><b>Celular</b><p>O mesmo painel no celular, liberado só com sua aprovação</p></div>
+      </div>
+      <div class="dupla">
+        <div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="imagens/telas.jpg" alt="Telas das contas" loading="lazy" width="1600" height="1000"></div>
+        <div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="imagens/ganhos.jpg" alt="Ganhos por conta" loading="lazy" width="1600" height="1000"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="celular">
+    <div class="miolo">
+      <h2>No celular</h2>
+      <p class="sub">Acompanhe as contas de onde estiver</p>
+      <div class="celular">
+        <img src="imagens/celular.jpg" alt="PokePocket Lite no celular" loading="lazy" width="720" height="1560">
+        <div class="passos">
+          <div class="passo"><span class="n">1</span><div><b>Ligue o acesso</b><span>No app, abra Acesso pelo celular e ligue</span></div></div>
+          <div class="passo"><span class="n">2</span><div><b>Aponte a câmera</b><span>Leia o QR Code com o celular</span></div></div>
+          <div class="passo"><span class="n">3</span><div><b>Aprove no computador</b><span>Só entra o aparelho que você aprovar</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="miolo">
+      <h2>Instalar</h2>
+      <p class="sub">O aviso azul do Windows no passo 2 é normal</p>
+      <div class="instalar">
+        <div class="passo"><span class="n">1</span><div><b>Baixe</b><span>O instalador para Windows</span></div></div>
+        <div class="passo"><span class="n">2</span><div><b>Libere</b><span>Mais informações › Executar assim mesmo</span></div></div>
+        <div class="passo"><span class="n">3</span><div><b>Entre nas contas</b><span>Uma vez em cada tela; a sessão fica salva</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe">
+    <div class="miolo">
+      <h2>Me pague um café</h2>
+      <p class="sub">O PokePocket Lite é grátis. Sua ajuda mantém ele atualizado</p>
+      <div class="cafe">
+        <div class="formas">
+          <div class="forma"><b><svg><use href="#i-coin"/></svg>Coins</b><span>Mande no jogo para <b style="display:inline;color:var(--t1)">Piscis</b></span></div>
+          <div class="forma"><b><svg><use href="#i-gema"/></svg>Gemas</b><span>USDT na rede Solana (SPL)</span></div>
+        </div>
+        <div class="carteira"><code id="carteira">J3NgpD4WkWBsxgEUgibU59AoBHVUJse9YuLu6wJ78wMx</code><button class="btn sec" id="copiar" type="button" style="height:36px;color:var(--t1);font:inherit;cursor:pointer"><svg><use href="#i-copiar"/></svg>Copiar</button></div>
+        <div class="aviso">Só USDT na rede Solana. Outra moeda ou rede pode ser perdida</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <span>Feito por Piscis</span>
+    <span><a href="https://iampiscis.github.io/pokepocketferramentas/">Ferramentas do PokePocket</a> · <a href="https://github.com/iampiscis/pokepocket-lite/releases">Versões</a></span>
+  </div>
+</footer>
+<script>
+document.getElementById('copiar').addEventListener('click', async (e) => {
+  const b = e.currentTarget
+  try {
+    await navigator.clipboard.writeText(document.getElementById('carteira').textContent)
+    b.lastChild.textContent = 'Copiado'
+  } catch {
+    b.lastChild.textContent = 'Selecione e copie'
+  }
+  setTimeout(() => { b.lastChild.textContent = 'Copiar' }, 2000)
+})
+</script>
+</body>
+</html>
