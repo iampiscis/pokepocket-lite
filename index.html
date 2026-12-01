@@ -194,6 +194,10 @@ footer a:hover { color: var(--t1); }
 .btn.copiar { height: 40px; background: var(--coin); color: var(--on-coin); font-weight: 600; }
 .btn.copiar:hover { background: var(--coin-texto); }
 @media (prefers-reduced-motion: reduce) { .cafe.visivel .vapor i { animation: none; } }
+.downloads { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; height: 28px; padding: 0 12px; border-radius: 14px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--b1); color: var(--t2); font-size: 13px; opacity: 0; transition: opacity 400ms ease; }
+.downloads.pronto { opacity: 1; }
+.downloads svg { width: 15px; height: 15px; }
+.downloads b { color: var(--t1); font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -235,6 +239,7 @@ footer a:hover { color: var(--t1); }
       <a class="btn sec grande" href="#recursos">Ver como funciona</a>
     </div>
     <div class="meta surge" style="--atraso:220ms">Grátis · sem cadastro · Windows 10 e 11</div>
+    <div><span class="downloads" id="downloads" hidden><svg><use href="#i-baixar"/></svg><b id="dl-total">0</b> downloads</span></div>
     <div class="janela surge" style="--atraso:280ms"><div class="barra"><i></i><i></i><i></i></div><img src="imagens/telas.jpg" alt="Quatro contas do Pokéidle lado a lado no PokePocket Lite" width="1600" height="1000"></div>
   </div>
 
@@ -404,6 +409,27 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
   alvos.forEach((a) => obs.observe(a))
 } else mostrarTudo()
+
+;(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/iampiscis/pokepocket-lite/releases?per_page=100', { headers: { accept: 'application/vnd.github+json' } })
+    if (!r.ok) return
+    const total = (await r.json()).reduce((t, rel) => t + (rel.assets || []).filter((a) => /\.exe$/i.test(a.name)).reduce((u, a) => u + (a.download_count || 0), 0), 0)
+    if (!total) return
+    const el = document.getElementById('downloads')
+    const n = document.getElementById('dl-total')
+    el.hidden = false
+    const fim = total
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduzir || fim < 10) n.textContent = fim.toLocaleString('pt-BR')
+    else {
+      const t0 = performance.now()
+      const passo = (t) => { const k = Math.min(1, (t - t0) / 900); n.textContent = Math.round(fim * (1 - Math.pow(1 - k, 3))).toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(passo) }
+      requestAnimationFrame(passo)
+    }
+    requestAnimationFrame(() => el.classList.add('pronto'))
+  } catch {}
+})()
 
 document.getElementById('copiar').addEventListener('click', async (e) => {
   const rot = e.currentTarget.querySelector('span')
